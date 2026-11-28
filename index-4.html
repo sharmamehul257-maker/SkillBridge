@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge — Learn & Share Skills | FoCP (ECE-1003)</title>
+<style>
+:root{--tx:#f1f5ff;--mut:#a5b0d6;--p:#7c5cff;--p2:#22d3ee;--p3:#f472b6;--ok:#34d399;--glass:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif}
+html{scroll-behavior:smooth}
+body{color:var(--tx);min-height:100vh;padding:20px;background:radial-gradient(1200px 700px at 80% -10%,#2b1b6b 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0b3b5c 0,transparent 60%),#070a1c;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;animation:float 14s ease-in-out infinite}
+.o1{width:340px;height:340px;background:var(--p);top:-80px;left:-60px}
+.o2{width:300px;height:300px;background:var(--p2);bottom:-60px;right:-40px;animation-delay:-5s}
+.o3{width:220px;height:220px;background:var(--p3);top:45%;left:55%;animation-delay:-9s;opacity:.28}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.12)}}
+.wrap{max-width:1040px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.logo{font-size:1.6rem;font-weight:800;cursor:pointer;letter-spacing:.3px}
+.logo span{background:linear-gradient(90deg,var(--p2),var(--p3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px}
+.pill{padding:8px 16px;border-radius:99px;color:var(--tx);cursor:pointer;font-weight:600;border:1px solid var(--bd);background:var(--glass);transition:.2s}
+.pill:hover{border-color:var(--p2);box-shadow:0 0 18px rgba(34,211,238,.35)}
+.idbox{position:relative;padding:14px 20px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center;border-radius:16px;background:linear-gradient(#0d1230,#0d1230) padding-box,linear-gradient(120deg,var(--p),var(--p2),var(--p3)) border-box;border:1.5px solid transparent}
+.idbox .course{font-weight:800;background:linear-gradient(90deg,var(--p2),var(--p3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.idbox .m{font-size:.92rem}.idbox .m span{color:var(--mut)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;margin-bottom:34px}
+.hero h2{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.12;margin-bottom:12px}
+.grad{background:linear-gradient(90deg,var(--p2),var(--p),var(--p3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:460px}
+.scene{perspective:900px;height:230px;display:grid;place-items:center}
+.cube{width:110px;height:110px;position:relative;transform-style:preserve-3d;animation:spin 16s linear infinite}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-size:2.6rem;font-style:normal;border-radius:16px;background:linear-gradient(135deg,rgba(124,92,255,.5),rgba(34,211,238,.35));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 0 28px rgba(255,255,255,.18)}
+.cube i:nth-child(1){transform:translateZ(55px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(55px)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(55px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(55px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(55px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(55px)}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;perspective:1000px}
+.tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .15s ease-out,box-shadow .25s,border-color .25s;will-change:transform}
+.tilt:hover{box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 30px var(--gl,rgba(124,92,255,.35));border-color:var(--ac,var(--p2))}
+.choice{padding:34px 24px;text-align:center;cursor:pointer}
+.choice .ic{font-size:3rem;margin-bottom:12px;transform:translateZ(40px);display:inline-block;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateZ(40px) translateY(-8px)}}
+.choice h3{font-size:1.35rem;margin-bottom:8px;transform:translateZ(25px)}
+.choice p{color:var(--mut);font-size:.95rem;margin-bottom:18px}
+.tag{display:inline-block;padding:7px 15px;border-radius:99px;font-weight:700;font-size:.85rem;background:linear-gradient(90deg,var(--p),var(--p2));color:#fff}
+.share .tag{background:linear-gradient(90deg,var(--p3),var(--p))}
+.sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.sh h2{font-size:1.6rem}.sh p{color:var(--mut);font-size:.9rem}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;perspective:1000px}
+.skill{padding:22px;cursor:pointer;--ac:hsl(var(--h),90%,65%);--gl:hsla(var(--h),90%,60%,.4);position:relative;overflow:hidden}
+.skill::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-40px;top:-40px;background:hsla(var(--h),90%,60%,.25);filter:blur(24px)}
+.skill .e{font-size:2.2rem;margin-bottom:10px;display:inline-block;transform:translateZ(35px)}
+.skill h3{font-size:1.05rem;margin-bottom:6px;transform:translateZ(20px)}
+.skill p{color:var(--mut);font-size:.85rem}
+.skill .cnt{margin-top:12px;font-weight:700;color:hsl(var(--h),90%,70%)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px;perspective:1000px}
+.mentor{padding:22px;display:flex;flex-direction:column;justify-content:space-between;--ac:hsl(var(--h),90%,65%);--gl:hsla(var(--h),90%,60%,.4)}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;margin-bottom:12px;background:linear-gradient(135deg,hsl(var(--h),85%,60%),hsl(calc(var(--h) + 60),85%,55%));box-shadow:0 8px 20px hsla(var(--h),85%,55%,.5);transform:translateZ(35px)}
+.mname{font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.mdet{color:var(--mut);font-size:.9rem}.mdet b{color:var(--tx)}
+.price{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:8px;background:rgba(52,211,153,.15);color:var(--ok);font-weight:700;font-size:.9rem}
+.btn{margin-top:16px;width:100%;padding:11px 14px;border:0;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;font-size:.95rem;background:linear-gradient(90deg,var(--p),var(--p2));position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(124,92,255,.5)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg)}
+.btn:hover::after{left:130%;transition:left .6s}
+.form{max-width:540px;margin:0 auto;padding:28px}
+label{display:block;font-size:.88rem;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);font-size:.95rem;outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+select option{background:#12183a;color:#fff}
+.toast{margin-top:16px;padding:12px;border-radius:12px;background:rgba(52,211,153,.14);border:1px solid var(--ok);color:var(--ok);font-size:.92rem;text-align:center;animation:pop .4s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.rise>*{opacity:0;animation:rise .55s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:var(--mut);font-size:.82rem;margin:34px 0 6px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.scene{height:190px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise>*{opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.stat{padding:16px 8px;text-align:center}.stat b{display:block;font-size:1.8rem;background:linear-gradient(90deg,var(--p2),var(--p3));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{color:var(--mut);font-size:.82rem}
+.search{margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap}.search input,.search select{flex:1;min-width:150px}
+.money{display:flex;gap:8px}.money .sym{display:grid;place-items:center;padding:0 16px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.06);font-weight:800;font-size:1.1rem;color:var(--p2)}.money input{flex:1;min-width:0}.money select{width:120px}
+.stars{color:#fbbf24;letter-spacing:1px}.rate{font-size:.88rem;color:var(--mut);cursor:pointer;margin-bottom:6px}.rate:hover{color:var(--tx)}
+.row{display:flex;gap:10px}.row .btn{flex:1}.btn.ghost{background:transparent;border:1px solid var(--bd)}
+.modal{position:fixed;inset:0;background:rgba(3,5,18,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:50;animation:pop .25s}
+.box{width:100%;max-width:480px;max-height:88vh;overflow:auto;padding:22px;background:#0d1230}
+.rv{border-top:1px solid var(--bd);padding:10px 0;font-size:.9rem}
+.starpick button{background:none;border:0;font-size:1.9rem;cursor:pointer;color:#475569}.starpick button.on{color:#fbbf24}
+.x{float:right}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}.chips .pill{white-space:nowrap;font-size:.85rem;padding:6px 14px}.chips .pill.on{background:linear-gradient(90deg,var(--p),var(--p2));border-color:transparent}.hdr{display:flex;gap:8px}.form .btn.ghost{color:var(--tx)}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="wrap">
+  <header>
+    <div class="logo" onclick="goHome()">Skill<span>Bridge</span></div>
+    <div class="hdr"><button class="pill" onclick="showFeedback()">💬 Feedback</button><button class="pill" onclick="goHome()">Home</button></div>
+  </header>
+  <div class="idbox">
+    <div class="course">FoCP (ECE-1003) Project</div>
+    <div class="m"><b>Mehul Sharma</b> <span>Scholar No: 26U010085</span></div>
+    <div class="m"><b>Sumit Jain</b> <span>Scholar No: 26U010127</span></div>
+  </div>
+  <main id="app"></main>
+  <footer>SkillBridge · Peer-to-peer skill learning · FoCP (ECE-1003)</footer>
+</div>
+
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hs=s=>[...s].reduce((a,c)=>a+c.charCodeAt(0),0);
+const CM=["Explained everything clearly and patiently.","Great session, learned a lot in one hour!","Very friendly and well prepared.","Helpful tips and practical examples.","Worth the price, highly recommend."];
+const RN=["Rahul K.","Priya S.","Aman T.","Neha R.","Vivek M.","Isha P."];
+const M=(n,e,p,u="hour")=>{const h=hs(n);return{name:n,exp:e,price:p,unit:u,rev:Array.from({length:2+h%2},(_,i)=>({by:RN[(h+i)%6],stars:[5,4,5][(h+i)%3],text:CM[(h+i*2)%5]}))}};
+const skillsData=[
+{id:"chess",name:"Chess Strategy",icon:"♟️",h:265,tagline:"Openings, tactics & endgame calculation",mentors:[M("Aarav Kulkarni","5 Years (1850 Rated)",250),M("Meera Nair","3 Years (University Team)",180),M("Devansh Verma","4 Years (District Finalist)",200)]},
+{id:"python",name:"Python Programming",icon:"🐍",h:140,tagline:"Basics, automation & data handling",mentors:[M("Ayush Sinha","3 Years (Python Tutor)",200),M("Komal Reddy","2 Years (Data Science Club)",160)]},
+{id:"cpp",name:"C++ & Problem Solving",icon:"💻",h:215,tagline:"Pointers, STL & competitive coding basics",mentors:[M("Siddharth Menon","3 Years (4★ CodeChef)",300),M("Ananya Tiwari","2 Years (350+ LeetCode)",220),M("Kunal Rathore","3.5 Years (ICPC Regionalist)",350)]},
+{id:"web",name:"Web Development",icon:"🌐",h:195,tagline:"HTML, CSS, JavaScript & free hosting",mentors:[M("Rishi Mehta","3 Years (Freelance Developer)",300),M("Neha Gupta","2 Years (Hackathon Winner)",220)]},
+{id:"arduino",name:"Arduino & Electronics",icon:"🔌",h:35,tagline:"Sensors, circuits & mini projects",mentors:[M("Harsh Vyas","3 Years (Robotics Club)",250),M("Pooja Iyer","2 Years (ECE Lab Assistant)",180)]},
+{id:"excel",name:"Excel & Data Analysis",icon:"📊",h:120,tagline:"Formulas, pivot tables & dashboards",mentors:[M("Gaurav Pandey","3 Years (Finance Club)",170),M("Aisha Khan","2 Years (Analytics Intern)",140)]},
+{id:"resume",name:"Resume & Interview Prep",icon:"📄",h:300,tagline:"Placement-ready CV, HR rounds & mock interviews",mentors:[M("Tushar Bansal","Placed via campus drive",200,"session"),M("Simran Kaur","2 Years (Placement Cell Volunteer)",150,"session")]},
+{id:"speaking",name:"Public Speaking & Debate",icon:"🎙️",h:330,tagline:"Stage confidence, MUNs & structured pitches",mentors:[M("Nandini Joshi","4 Years (Best Delegate x6)",250),M("Harshvardhan Rao","3 Years (Debate Society)",180),M("Sanya Kapoor","5 Years (TEDx Student Speaker)",300)]},
+{id:"editing",name:"Video Editing & Reels",icon:"🎬",h:350,tagline:"Cuts, transitions, color grading & sound sync",mentors:[M("Yashwant Patel","4 Years (Freelance Editor)",280),M("Diya Krishnan","2 Years (Content Creator)",190),M("Aditya Nanda","3 Years (Fest Media Head)",240)]},
+{id:"photo",name:"Photography & Editing",icon:"📷",h:175,tagline:"Composition, lighting & mobile photo editing",mentors:[M("Nikhil Rao","4 Years (Fest Photographer)",260),M("Sneha Das","2 Years (Photo Club)",180)]},
+{id:"guitar",name:"Acoustic Guitar Basics",icon:"🎸",h:25,tagline:"Open chords, strumming patterns & songs",mentors:[M("Kabir Malhotra","6 Years (Stage Performer)",300),M("Ishita Bose","3 Years (Music Club Lead)",200)]},
+{id:"sketching",name:"Portrait & Pencil Sketching",icon:"✏️",h:45,tagline:"Shading, proportions & realistic faces",mentors:[M("Pranav Chatterjee","5 Years (Commission Artist)",220),M("Ritika Sen","3 Years (Fine Arts Club)",150)]},
+{id:"rubiks",name:"Solving Rubik's Cube",icon:"🧊",h:190,tagline:"Layer-by-layer to sub-20s CFOP",mentors:[M("Rohan Deshmukh","4 Years (Avg 14 sec)",150,"session"),M("Tanvi Sharma","2.5 Years (Avg 19 sec)",120,"session")]},
+{id:"vedicmath",name:"Speed Math & Aptitude",icon:"🧮",h:150,tagline:"Fast calculation & placement aptitude tricks",mentors:[M("Vikramaditya Jain","4 Years (Math Olympiad)",180),M("Shruti Agrawal","2 Years (Aptitude Mentor)",140)]}
+];
+const CAT={chess:"Sports, Fitness & Games",rubiks:"Sports, Fitness & Games",python:"Tech & Coding",cpp:"Tech & Coding",web:"Tech & Coding",arduino:"Core Engineering",excel:"Career & Placement",resume:"Career & Placement",speaking:"Communication & Soft Skills",editing:"Creative & Design",photo:"Creative & Design",sketching:"Creative & Design",guitar:"Music & Performing Arts",vedicmath:"Academics & Exams"};
+skillsData.forEach(s=>s.cat=CAT[s.id]);
+const S=(id,name,icon,h,cat,tagline,ms)=>skillsData.push({id,name,icon,h,cat,tagline,mentors:ms.map(m=>M(...m))});
+S("dsa","Data Structures & Algorithms","🌲",100,"Tech & Coding","Arrays to graphs for coding rounds",[["Arjun Bhatt","3 Years (LeetCode Knight)",250],["Mansi Goyal","2 Years (Coding Club Mentor)",200]]);
+S("git","Git & GitHub","🐙",270,"Tech & Coding","Version control, pull requests & portfolios",[["Parth Joshi","2 Years (Open Source Contributor)",150],["Ritu Malik","2 Years (Dev Club Lead)",130]]);
+S("sql","SQL & Databases","🗄️",205,"Tech & Coding","Queries, joins & DBMS exam prep",[["Varun Saxena","3 Years (Backend Intern)",200],["Kriti Anand","2 Years (DBMS Topper)",160]]);
+S("aiml","AI & Machine Learning Basics","🤖",285,"Tech & Coding","Python ML, models & mini projects",[["Dhruv Kapoor","2 Years (ML Club)",280],["Anjali Mishra","2 Years (Kaggle Participant)",240]]);
+S("matlab","MATLAB & Simulink","📐",160,"Core Engineering","Signals, plots & simulations for labs",[["Rajat Chauhan","3 Years (Signals Lab TA)",220],["Pallavi Nair","2 Years (Research Intern)",180]]);
+S("digital","Digital Electronics & Logic Design","🔢",235,"Core Engineering","Gates, flip-flops & Verilog basics",[["Sahil Arora","3 Years (ECE Topper)",200],["Bhavna Rathi","2 Years (VLSI Club)",170]]);
+S("pcb","PCB Design & Soldering","🔧",60,"Core Engineering","KiCad layouts, soldering & debugging",[["Manav Sethi","3 Years (Hardware Club)",260],["Tanya Bhargava","2 Years (Project Lab)",200]]);
+S("cad","AutoCAD & SolidWorks","🏗️",5,"Core Engineering","2D drawings, 3D models & assemblies",[["Lakshay Dhawan","3 Years (Design Cell)",240],["Meghna Pillai","2 Years (CAD Intern)",190]]);
+S("maths","Engineering Maths Doubts","➗",255,"Academics & Exams","Calculus, matrices & transforms made simple",[["Abhinav Tripathi","4 Years (Maths Topper)",150],["Sakshi Verma","3 Years (Peer Tutor)",120]]);
+S("physics","Physics & Chemistry (First Year)","⚗️",85,"Academics & Exams","Concepts, numericals & lab viva",[["Yash Choudhary","3 Years (Olympiad Medalist)",140],["Divya Kulshreshtha","2 Years (Peer Tutor)",110]]);
+S("exam","Last-Minute Exam Strategy","📝",320,"Academics & Exams","Smart revision, PYQs & scoring tricks",[["Rohit Agnihotri","4 Years (CGPA 9+)",120,"session"],["Palak Sharma","3 Years (Class Topper)",100,"session"]]);
+S("linkedin","LinkedIn & Portfolio Building","💼",210,"Career & Placement","Profile, projects & networking for internships",[["Ishaan Mahajan","2 Years (Campus Ambassador)",150],["Radhika Bedi","2 Years (Placement Cell)",130]]);
+S("gate","GATE & Competitive Exam Prep","🎯",345,"Career & Placement","Planning, mock tests & subject strategy",[["Naman Srivastava","3 Years (GATE Qualified)",230],["Deepika Rawat","2 Years (Mock Test Mentor)",190]]);
+S("intern","Internship Hunting & Cold Emails","✉️",130,"Career & Placement","Where to apply and how to get replies",[["Kartik Oberoi","3 Years (3 Internships)",160],["Aarushi Jaiswal","2 Years (Startup Intern)",140]]);
+S("canva","Poster Design (Canva & Figma)","🎨",315,"Creative & Design","Fest posters, reels covers & branding",[["Vedant Kohli","3 Years (Design Head)",200],["Mitali Dubey","2 Years (Fest Creatives)",160]]);
+S("uiux","UI/UX Design Basics","🖌️",245,"Creative & Design","Wireframes, prototypes & Figma flows",[["Samar Bakshi","2 Years (UX Intern)",230],["Trisha Menon","2 Years (Design Club)",190]]);
+S("ppt","PowerPoint & Presentations","📽️",20,"Creative & Design","Clean slides and confident project demos",[["Ayaan Qureshi","3 Years (Seminar Winner)",120],["Nidhi Rastogi","2 Years (Event Host)",100]]);
+S("singing","Singing & Vocal Training","🎤",335,"Music & Performing Arts","Pitch, breath control & stage presence",[["Rhea Fernandes","5 Years (Choir Lead)",220],["Karan Bedi","3 Years (Band Vocalist)",200]]);
+S("keyboard","Keyboard & Piano","🎹",180,"Music & Performing Arts","Chords, scales & popular songs",[["Aditi Narang","4 Years (Grade 5 Certified)",240],["Jai Prakash","3 Years (Church Pianist)",200]]);
+S("english","Spoken English & Fluency","🗣️",95,"Communication & Soft Skills","Speak confidently in class and interviews",[["Shreya Banerjee","3 Years (English Club)",150],["Tarun Kakkar","2 Years (GD Coach)",130]]);
+S("writing","Email & Report Writing","📧",225,"Communication & Soft Skills","Professional emails, lab reports & SOPs",[["Mehak Sodhi","3 Years (Editor, College Magazine)",140],["Rudra Pratap","2 Years (Technical Writer)",120]]);
+S("time","Time Management & Study Planning","⏰",50,"Communication & Soft Skills","Timetables, focus habits & beating procrastination",[["Anushka Dixit","3 Years (Topper Mentor)",100,"session"],["Mohit Khanna","2 Years (Productivity Coach)",100,"session"]]);
+S("gym","Gym & Fitness Basics","💪",10,"Sports, Fitness & Games","Beginner workouts, form & hostel diet",[["Sahil Rana","4 Years (Certified Trainer)",200],["Preeti Lamba","3 Years (Yoga & Fitness)",170]]);
+S("badminton","Badminton & Table Tennis","🏸",150,"Sports, Fitness & Games","Grips, footwork & match tactics",[["Ankit Yadav","5 Years (University Player)",180],["Sana Mirza","3 Years (State Level)",160]]);
+S("cooking","Hostel Cooking & Meal Prep","🍳",30,"Life Skills","Quick, cheap and healthy meals",[["Chirag Bhandari","3 Years (Mess Committee)",100,"session"],["Jahnvi Kaushik","2 Years (Food Blogger)",110,"session"]]);
+S("finance","Budgeting & Personal Finance","💰",110,"Life Skills","Pocket money, saving & first investments",[["Ritwik Sanyal","3 Years (Finance Club)",150],["Ojasvi Tandon","2 Years (Investment Cell)",130]]);
+S("language","German & Japanese Basics","🈶",340,"Life Skills","Alphabets, phrases & exam-level starters",[["Hiten Ghosh","3 Years (JLPT N4)",220],["Lavanya Ramesh","2 Years (Goethe A2)",200]]);
+let skCat="All";
+const CATS=["All",...new Set(skillsData.map(s=>s.cat))];
+const sk=id=>skillsData.find(s=>s.id===id);
+const K=(s,m)=>s.id+"|"+m.name;
+try{const sv=JSON.parse(localStorage.getItem("skillbridge_extra")||"{}");skillsData.forEach(s=>(sv[s.id]||[]).forEach(m=>s.mentors.push({name:m.name,exp:m.exp,price:m.price??(parseInt(String(m.charge||"").replace(/\D/g,""))||0),unit:m.unit||"hour",rev:[]})))}catch(e){}
+let RV={};try{RV=JSON.parse(localStorage.getItem("sb_reviews")||"{}")}catch(e){}
+skillsData.forEach(s=>s.mentors.forEach(m=>(RV[K(s,m)]||[]).forEach(r=>m.rev.push(r))));
+let BK=0;try{BK=+localStorage.getItem("sb_book")||0}catch(e){}
+function saveExtra(id,m){try{const sv=JSON.parse(localStorage.getItem("skillbridge_extra")||"{}");(sv[id]=sv[id]||[]).push({name:m.name,exp:m.exp,price:m.price,unit:m.unit});localStorage.setItem("skillbridge_extra",JSON.stringify(sv))}catch(e){}}
+const avg=m=>m.rev.length?m.rev.reduce((a,r)=>a+r.stars,0)/m.rev.length:0;
+const starStr=a=>"★".repeat(Math.round(a))+"☆".repeat(5-Math.round(a));
+const money=m=>`₹${m.price} / ${m.unit}`;
+const app=document.getElementById("app");
+const stag=el=>[...el.children].forEach((c,i)=>c.style.animationDelay=Math.min(i,12)*60+"ms");
+function mount(html,sel){app.innerHTML=html;window.scrollTo({top:0,behavior:"smooth"});if(sel){const g=app.querySelector(sel);if(g)stag(g)}}
+function countUp(id,to){const el=document.getElementById(id);if(!el)return;let t0=null;const f=t=>{t0=t0||t;const p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+let skQ="",sortBy="rating",curSkill=null,mi=0,pick=5;
+
+function goHome(){
+ const nm=skillsData.reduce((a,s)=>a+s.mentors.length,0);
+ mount(`
+ <section class="hero">
+  <div><h2>Learn anything from <span class="grad">your own campus.</span></h2>
+  <p>Find student mentors, compare ratings, experience and charges, and book a session in seconds. Or turn your own talent into a skill others can learn.</p></div>
+  <div class="scene"><div class="cube"><i>🎯</i><i>💻</i><i>🎸</i><i>🎬</i><i>♟️</i><i>🧮</i></div></div>
+ </section>
+ <div class="stats">
+  <div class="glass stat"><b id="s1">0</b><span>Skills</span></div>
+  <div class="glass stat"><b id="s2">0</b><span>Mentors</span></div>
+  <div class="glass stat"><b id="s3">0</b><span>Sessions booked</span></div>
+ </div>
+ <div class="grid2 rise" id="g">
+  <div class="glass tilt choice" onclick="showLearnSkills()"><div class="ic">🎯</div><h3>1. Learn a Skill</h3><p>Browse ${skillsData.length} practical skills, compare rated mentors, check experience &amp; charges, and book a session.</p><span class="tag">Explore ${skillsData.length} Skills →</span></div>
+  <div class="glass tilt choice share" onclick="showShareForm()"><div class="ic">🤝</div><h3>2. Share a Skill</h3><p>Good at something? Pick a category and list your name, experience and session charges.</p><span class="tag">Register as Mentor →</span></div>
+ </div>`,"#g");
+ countUp("s1",skillsData.length);countUp("s2",nm);countUp("s3",BK);
+}
+
+function showLearnSkills(){skQ="";skCat="All";mount(`
+ <div class="sh"><div><h2>Select a Skill to Learn</h2><p>${skillsData.length} skills across ${CATS.length-1} categories. Tap a card to see mentors.</p></div><button class="pill" onclick="goHome()">← Back</button></div>
+ <div class="search"><input placeholder="Search skills (python, guitar, arduino...)" oninput="skQ=this.value;sgrid()"></div>
+ <div class="chips" id="ch"></div>
+ <div class="sgrid rise" id="g"></div>`);chips();sgrid()}
+function chips(){document.getElementById("ch").innerHTML=CATS.map(c=>`<button class="pill ${c===skCat?"on":""}" data-c="${esc(c)}" onclick="skCat=this.dataset.c;chips();sgrid()">${esc(c)}</button>`).join("")}
+function sgrid(){
+ const q=skQ.toLowerCase().trim(),g=document.getElementById("g");
+ const l=skillsData.filter(s=>(skCat==="All"||s.cat===skCat)&&(!q||(s.name+" "+s.tagline).toLowerCase().includes(q)));
+ g.innerHTML=l.length?l.map(s=>{const all=s.mentors.flatMap(m=>m.rev),a=all.length?all.reduce((x,r)=>x+r.stars,0)/all.length:0;
+  return `<div class="glass tilt skill" style="--h:${s.h}" onclick="showMentors('${s.id}')">
+  <div class="e">${s.icon}</div><h3>${esc(s.name)}</h3><p>${esc(s.tagline)}</p>
+  <div class="cnt">${s.mentors.length} Mentors${a?` · ★ ${a.toFixed(1)}/5`:""} →</div></div>`}).join(""):'<p style="color:var(--mut)">No skill found. Try another word, or add it from Share a Skill.</p>';
+ stag(g)}
+
+function showMentors(id,bi=-1){
+ curSkill=id;const s=sk(id),b=s.mentors[bi];
+ if(b){BK++;try{localStorage.setItem("sb_book",BK)}catch(e){}if(window.CLOUD)window.CLOUD.addBooking(id,b.name)}
+ const o=(v,t)=>`<option value="${v}" ${sortBy===v?"selected":""}>${t}</option>`;
+ mount(`
+ <div class="sh"><div><h2>${s.icon} ${esc(s.name)}</h2><p>Choose a mentor by rating, experience and charges.</p></div><button class="pill" onclick="showLearnSkills()">← All Skills</button></div>
+ ${b?`<div class="toast" style="margin:0 0 18px">Session request sent to <strong>${esc(b.name)}</strong> for ${esc(s.name)}!</div>`:""}
+ <div class="search"><select onchange="sortBy=this.value;mgrid()">${o("rating","Sort: Top rated")}${o("low","Price: low to high")}${o("high","Price: high to low")}</select></div>
+ <div class="mgrid rise" id="g"></div>`);mgrid()}
+function mgrid(){
+ const g=document.getElementById("g");if(!g||!curSkill)return;const s=sk(curSkill);
+ const l=s.mentors.map((m,i)=>({m,i}));
+ l.sort((a,b)=>sortBy==="low"?a.m.price-b.m.price:sortBy==="high"?b.m.price-a.m.price:avg(b.m)-avg(a.m));
+ g.innerHTML=l.map(({m,i})=>{const a=avg(m),ini=m.name.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+  return `<div class="glass tilt mentor" style="--h:${(s.h+i*28)%360}">
+  <div><div class="av">${esc(ini)}</div><div class="mname">${esc(m.name)}</div>
+  <div class="rate" onclick="openReviews(${i})"><span class="stars">${starStr(a)}</span> <b>${a?a.toFixed(1)+"/5":"New"}</b> (${m.rev.length} reviews)</div>
+  ${m.rev.length?(()=>{const r=m.rev[m.rev.length-1];return `<div class="mdet" style="font-style:italic;margin:6px 0">“${esc(r.text)}” <span style="font-style:normal">· ${esc(r.by)} <b>${r.stars}/5</b></span></div>`})():""}
+  <div class="mdet">Experience: <b>${esc(m.exp)}</b></div><div class="price">${esc(money(m))}</div></div>
+  <div class="row"><button class="btn" onclick="showMentors('${s.id}',${i})">Book Session</button><button class="btn ghost" onclick="openReviews(${i})">Reviews</button></div></div>`}).join("");
+ stag(g)}
+
+function closeM(){const e=document.getElementById("modal");if(e)e.remove()}
+function openReviews(i){mi=i;pick=5;drawModal()}
+function drawModal(){
+ const s=sk(curSkill),m=s.mentors[mi],a=avg(m);closeM();
+ const el=document.createElement("div");el.id="modal";el.className="modal";
+ el.innerHTML=`<div class="box glass"><button class="pill x" onclick="closeM()">✕</button><h3>${esc(m.name)}</h3>
+ <div class="rate" style="cursor:default"><span class="stars">${starStr(a)}</span> <b>${a?a.toFixed(1)+" / 5":"New"}</b> · ${m.rev.length} reviews</div>
+ ${m.rev.slice().reverse().map(r=>`<div class="rv"><span class="stars">${starStr(r.stars)}</span> <b>${r.stars}/5</b> · <b>${esc(r.by)}</b><div>${esc(r.text)}</div></div>`).join("")||'<p class="mdet">No reviews yet. Be the first!</p>'}
+ <h4 style="margin-top:14px">Write a review</h4>
+ <div class="starpick" id="sp">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=pick?"on":""}" onclick="setPick(${n})">★</button>`).join("")}</div>
+ <div class="mdet" id="pk">Your rating: <b>${pick}/5</b></div>
+ <input id="rn" placeholder="Your name"><input id="rt" placeholder="Your review" style="margin-top:8px">
+ <button class="btn" onclick="addReview()">Submit Review</button></div>`;
+ el.onclick=e=>{if(e.target===el)closeM()};document.body.appendChild(el)}
+function setPick(n){pick=n;document.getElementById("pk").innerHTML="Your rating: <b>"+n+"/5</b>";document.querySelectorAll("#sp button").forEach((b,i)=>b.classList.toggle("on",i<n))}
+function addReview(){
+ const by=document.getElementById("rn").value.trim()||"Anonymous",text=document.getElementById("rt").value.trim()||"Good session!";
+ const s=sk(curSkill),m=s.mentors[mi],r={by,stars:pick,text};
+ const loc=()=>{m.rev.push(r);RV[K(s,m)]=(RV[K(s,m)]||[]).concat(r);try{localStorage.setItem("sb_reviews",JSON.stringify(RV))}catch(e){}drawModal();mgrid()};
+ if(window.CLOUD){document.getElementById("rt").value="";window.CLOUD.addReview(s.id,m.name,r).catch(loc)}else loc()}
+
+const FEEDBACK_FORM_URL=""; // optional: paste your Google Form link here
+let FB=[],fp=5;try{FB=JSON.parse(localStorage.getItem("sb_feedback")||"[]")}catch(e){}
+const fbStat=()=>{const a=FB.length?FB.reduce((x,f)=>x+f.stars,0)/FB.length:0;return FB.length?`<span class="stars">${starStr(a)}</span> <b>${a.toFixed(1)}/5</b> from ${FB.length} responses`:"No feedback yet. Be the first!"};
+const fbList=()=>FB.slice().sort((a,b)=>(a.t||0)-(b.t||0)).slice(-5).reverse().map(f=>`<div class="rv"><span class="stars">${starStr(f.stars)}</span> <b>${f.stars}/5</b> · <b>${esc(f.by)}</b> <small>(${esc(f.cat)})</small><div>${esc(f.text)}</div></div>`).join("");
+function updFb(){const a=document.getElementById("fstat"),b=document.getElementById("flist");if(a)a.innerHTML=fbStat();if(b)b.innerHTML=fbList()}
+function setFp(n){fp=n;document.querySelectorAll("#fsp button").forEach((b,i)=>b.classList.toggle("on",i<n));document.getElementById("fpk").innerHTML="Your rating: <b>"+n+"/5</b>"}
+function showFeedback(msg=""){fp=5;mount(`
+ <div class="sh"><div><h2>💬 Your Feedback</h2><p>Tell us how SkillBridge felt to use. It helps us improve.</p></div><button class="pill" onclick="goHome()">← Back</button></div>
+ <div class="glass form rise" id="g">
+  <div class="mdet" id="fstat">${fbStat()}</div>
+  <form onsubmit="sendFeedback(event)">
+   <label>How would you rate the app?</label>
+   <div class="starpick" id="fsp">${[1,2,3,4,5].map(n=>`<button type="button" class="on" onclick="setFp(${n})">★</button>`).join("")}</div>
+   <div class="mdet" id="fpk">Your rating: <b>5/5</b></div>
+   <label for="fcat">What is this about?</label>
+   <select id="fcat"><option>Design &amp; look</option><option>Ease of use</option><option>Skills &amp; mentors</option><option>Idea / suggestion</option><option>Bug / problem</option></select>
+   <label for="fname">Your name (optional)</label><input id="fname" placeholder="e.g., Rahul">
+   <label for="ftext">Your feedback</label><input id="ftext" placeholder="What did you like or what should we improve?" required>
+   <button class="btn" type="submit">Submit Feedback</button></form>
+  ${msg?`<div class="toast">${msg}</div>`:""}
+  ${FEEDBACK_FORM_URL?`<a class="btn ghost" style="display:block;text-align:center;text-decoration:none;padding:11px;margin-top:12px" href="${FEEDBACK_FORM_URL}" target="_blank" rel="noopener">Or give feedback via Google Form →</a>`:""}
+  <div id="flist">${fbList()}</div>
+ </div>`)}
+function sendFeedback(e){e.preventDefault();
+ const f={by:document.getElementById("fname").value.trim()||"Anonymous",cat:document.getElementById("fcat").value,text:document.getElementById("ftext").value.trim(),stars:fp,t:Date.now()};
+ const loc=()=>{FB.push(f);try{localStorage.setItem("sb_feedback",JSON.stringify(FB.filter(x=>!x.c)))}catch(x){}updFb()};
+ if(window.CLOUD)window.CLOUD.addFeedback(f).catch(loc);else loc();
+ showFeedback("Thank you! Your feedback was saved.")}
+
+function showShareForm(msg=""){mount(`
+ <div class="sh"><div><h2>Share Your Skill</h2><p>Register your profile so learners can find and book you.</p></div><button class="pill" onclick="goHome()">← Back</button></div>
+ <div class="glass form rise" id="g"><form onsubmit="registerMentor(event)">
+  <label for="skillSelect">Which skill would you like to share?</label>
+  <select id="skillSelect" required>${skillsData.map(s=>`<option value="${s.id}">${s.icon} ${esc(s.name)}</option>`).join("")}</select>
+  <label for="mentorName">Your Full Name</label><input id="mentorName" placeholder="e.g., Sumit Jain" required>
+  <label for="mentorExp">Your Experience</label><input id="mentorExp" placeholder="e.g., 3 Years / College Club Lead" required>
+  <label for="mentorPrice">Your Charges</label>
+  <div class="money"><div class="sym">₹</div><input id="mentorPrice" type="number" min="0" inputmode="numeric" placeholder="200" required>
+  <select id="mentorUnit"><option value="hour">/ hour</option><option value="session">/ session</option></select></div>
+  <button class="btn" type="submit">Register Skill</button></form>
+  ${msg?`<div class="toast">${msg}</div>`:""}</div>`)}
+function registerMentor(e){
+ e.preventDefault();
+ const id=document.getElementById("skillSelect").value,name=document.getElementById("mentorName").value.trim(),
+ exp=document.getElementById("mentorExp").value.trim(),price=Math.max(0,Math.round(+document.getElementById("mentorPrice").value)),
+ unit=document.getElementById("mentorUnit").value;
+ const s=sk(id);if(!s||!name||!exp||isNaN(price))return;
+ const m={name,exp,price,unit,rev:[]};if(window.CLOUD){window.CLOUD.addMentor(id,m).catch(()=>{s.mentors.push(m);saveExtra(id,m)})}else{s.mentors.push(m);saveExtra(id,m)}
+ showShareForm(`Registered! <strong>${esc(name)}</strong> is now listed under <strong>${esc(s.name)}</strong> at ${esc(money(m))}. Check "Learn a Skill" to see your card live.`);
+}
+
+app.addEventListener("mousemove",e=>{
+ const t=e.target.closest(".tilt");if(!t)return;
+ const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ t.style.setProperty("--ry",(x*14).toFixed(1)+"deg");t.style.setProperty("--rx",(-y*14).toFixed(1)+"deg");
+});
+app.addEventListener("mouseout",e=>{const t=e.target.closest(".tilt");if(t&&!t.contains(e.relatedTarget)){t.style.setProperty("--rx","0deg");t.style.setProperty("--ry","0deg")}});
+// ---- shared cloud data (Firebase Firestore) ----
+const CL={mentors:[],reviews:[]};
+function applyCloud(){
+ skillsData.forEach(s=>{s.mentors=s.mentors.filter(m=>!m.cloud)});
+ CL.mentors.forEach(d=>{const s=sk(d.skillId);if(s)s.mentors.push({name:d.name,exp:d.exp,price:d.price,unit:d.unit,rev:[],cloud:true})});
+ skillsData.forEach(s=>s.mentors.forEach(m=>{m.rev=m.rev.filter(r=>!r.c)}));
+ CL.reviews.forEach(d=>{const s=sk(d.skillId),m=s&&s.mentors.find(x=>x.name===d.mentor);if(m)m.rev.push({by:d.by,stars:d.stars,text:d.text,c:1})});
+ refreshView()}
+function refreshView(){
+ if(document.querySelector(".mgrid"))mgrid();else if(document.querySelector(".sgrid"))sgrid();
+ if(document.getElementById("modal")){const rt=document.getElementById("rt"),s=sk(curSkill);if(s&&s.mentors[mi]&&(!rt||!rt.value))drawModal()}
+ const e=document.getElementById("s2");if(e)e.textContent=skillsData.reduce((a,s)=>a+s.mentors.length,0)}
+window.onCloudData=(type,list)=>{
+ if(type==="feedback"){FB=FB.filter(f=>!f.c).concat(list.map(f=>({...f,c:1})));updFb()}
+ else if(type==="bookings"){BK=Math.max(BK,list.length);const e=document.getElementById("s3");if(e)e.textContent=BK}
+ else{CL[type]=list;applyCloud()}};
+goHome();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getFirestore,collection,addDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyBfDEQNfdQmhhiAMuHLZ_5T2upENK2SQlw",authDomain:"skillbridge-b35f7.firebaseapp.com",projectId:"skillbridge-b35f7",storageBucket:"skillbridge-b35f7.firebasestorage.app",messagingSenderId:"406142497551",appId:"1:406142497551:web:c749cb0c79f80182c7047a"});
+const db=getFirestore(app);
+const add=(c,d)=>addDoc(collection(db,c),{...d,t:Date.now()});
+window.CLOUD={
+ addMentor:(skillId,m)=>add("mentors",{skillId,name:m.name,exp:m.exp,price:m.price,unit:m.unit}),
+ addReview:(skillId,mentor,r)=>add("reviews",{skillId,mentor,by:r.by,stars:r.stars,text:r.text}),
+ addFeedback:f=>add("feedback",{by:f.by,cat:f.cat,text:f.text,stars:f.stars}),
+ addBooking:(skillId,mentor)=>add("bookings",{skillId,mentor})
+};
+["mentors","reviews","feedback","bookings"].forEach(c=>onSnapshot(collection(db,c),snap=>{
+ const l=snap.docs.map(d=>d.data()).sort((a,b)=>(a.t||0)-(b.t||0));
+ if(window.onCloudData)window.onCloudData(c,l)},err=>console.warn("Firestore:",err.code)));
+</script>
+</body>
+</html>
